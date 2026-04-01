@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Membership</title>
+<style>
+/* ===== BODY & FONTS ===== */
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#1a1a1a,#2a2a2a);
+  color:#fff;
+  text-align:center;
+}
+
+.container { padding:20px; }
+
+h1 { color:#e6b45c; font-weight:bold; margin-bottom:5px; }
+
+.description {
+  color:#ddd;
+  font-size:15px;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: rgba(40,40,40,0.8);
+  padding:20px;
+  width:250px;
+  margin:10px auto;
+  border-radius:15px;
+  border:1px solid rgba(230,180,92,0.3);
+  transition:0.3s;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(230,180,92,0.3);
+}
+
+button {
+  background:#e6b45c;
+  border:none;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+.hidden { display:none; }
+
+.qr img {
+  width:220px;
+  margin-top:10px;
+  border-radius:10px;
+}
+
+input {
+  padding:10px;
+  width:80%;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+
+.success { color:lightgreen; margin-top:10px; }
+
+.whatsapp {
+  margin-top:20px;
+  display:none;
+}
+
+.whatsapp a {
+  background:#25D366;
+  padding:12px 25px;
+  border-radius:10px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.live {
+  background:#111;
+  padding:10px;
+  margin-top:20px;
+  border-radius:10px;
+  font-size:14px;
+  color:#0f0;
+}
+
+.timer { margin-top:10px; color:red; font-weight:bold; }
+
+.rating { margin-top:20px; color:gold; font-weight:bold; }
+
+.trust { color:#aaa; margin-top:10px; font-size:14px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Upgrade to Prime Membership ❤️</h1>
+<p class="description">
+Unlock **Unlimited Chat, Unlimited Gifts, Video Calls**.<br>
+Make new friends easily, chat without coins, gift freely, and enjoy unlimited video calls.<br>
+Get your **Prime Membership** once and stay worry-free for months!
+</p>
+
+<div class="timer">
+Offer ends in: <span id="countdown">05:00</span>
+</div>
+
+<!-- ===== PLANS ===== -->
+<div class="card">
+<h2>₹999</h2>
+<p>1 Month</p>
+<p>Unlimited Chat<br>Unlimited Gifts<br>Video Calls</p>
+<button onclick="selectPlan(999)">Select</button>
+</div>
+
+<div class="card">
+<h2>₹1899</h2>
+<p>3 Months</p>
+<p>Unlimited Chat<br>Unlimited Gifts<br>Video Calls</p>
+<button onclick="selectPlan(1899)">Select</button>
+</div>
+
+<div class="card">
+<h2>₹3499</h2>
+<p>6 Months</p>
+<p>Unlimited Chat<br>Unlimited Gifts<br>Video Calls</p>
+<button onclick="selectPlan(3499)">Select</button>
+</div>
+
+<!-- ===== PAYMENT SECTION ===== -->
+<div id="paymentSection" class="hidden">
+
+<h2 id="selectedPlan"></h2>
+
+<div class="qr">
+<h3>Scan & Pay</h3>
+<img id="qrCode" src="">
+<p id="upiText">UPI: pandeyraushani@fam</p>
+</div>
+
+<input type="text" id="userId" placeholder="Enter your ID">
+<input type="file" id="screenshot" accept="image/*">
+<br>
+<button onclick="submitForm()">Submit</button>
+
+<div class="success" id="msg"></div>
+
+</div>
+
+<!-- ===== WHATSAPP ===== -->
+<div class="whatsapp" id="waBox">
+<p>Send screenshot on WhatsApp for activation</p>
+<a id="waLink" target="_blank">Chat on WhatsApp</a>
+</div>
+
+<!-- ===== FAKE LIVE PROOF ===== -->
+<div class="live" id="liveBox">
+Someone from Delhi purchased ₹999 ✔️
+</div>
+
+<div class="rating">⭐⭐⭐⭐⭐ 4.8 Rating</div>
+
+<div class="trust">
+100% Secure Payment 🔒 • Instant Activation ⚡ • Trusted Platform ❤️
+</div>
+
+</div>
+
+<script>
+let selectedPlan = 0;
+
+// ===== PLAN SELECT FUNCTION =====
+function selectPlan(amount){
+  selectedPlan = amount;
+  document.getElementById("paymentSection").style.display = "block";
+  document.getElementById("selectedPlan").innerText = "Selected Plan: ₹" + amount;
+
+  // ===== GENERATE QR WITH AMOUNT =====
+  let upi = "upi://pay?pa=pandeyraushani@fam&pn=Premium&am=" + amount + "&cu=INR&tn=Plan%20Payment";
+  let qr = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upi);
+
+  document.getElementById("qrCode").src = qr;
+}
+
+// ===== SUBMIT FUNCTION =====
+function submitForm(){
+  let id = document.getElementById("userId").value;
+  let file = document.getElementById("screenshot").files.length;
+
+  if(id=="" || file==0){
+    alert("Please fill all details");
+  } else {
+    document.getElementById("msg").innerText="Payment submitted! Verification in progress.";
+    document.getElementById("waBox").style.display="block";
+
+    let msg = "Payment Done%0APlan: ₹"+selectedPlan+"%0AUser ID: "+id;
+    document.getElementById("waLink").href = "https://wa.me/1262184643?text=" + msg;
+  }
+}
+
+// ===== TIMER =====
+let time = 300;
+setInterval(()=>{
+  let m = Math.floor(time/60);
+  let s = time%60;
+  document.getElementById("countdown").innerText = `${m}:${s<10?"0"+s:s}`;
+  if(time>0) time--;
+},1000);
+
+// ===== FAKE LIVE PROOF =====
+let users = ["Rahul","Amit","Sneha","Priya","Ravi"];
+let cities = ["Delhi","Mumbai","Lucknow","Patna","Jaipur"];
+let plans = [999,1899,3499];
+
+setInterval(()=>{
+  let u = users[Math.floor(Math.random()*users.length)];
+  let c = cities[Math.floor(Math.random()*cities.length)];
+  let p = plans[Math.floor(Math.random()*plans.length)];
+
+  document.getElementById("liveBox").innerText =
+    u+" from "+c+" purchased ₹"+p+" ✔️";
+},3000);
+
+</script>
+
+</body>
+</html>
